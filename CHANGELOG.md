@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.4.0
+
+### Changed
+- **Homebridge 2.5 / 2.6 and Node.js 26.** Supported Node.js versions are now 20.19+, 22.13+, 24
+  and 26 (the 22.x floor follows matter.js). The Homebridge range also accepts beta releases
+  (e.g. 2.6.0-beta), so the plugin is not reported as incompatible on them.
+- The plugin's own matter.js copy no longer reads `~/.matter/config.json` or the command line,
+  traps SIGINT/SIGTERM, reprints uncaught errors, or sets the process exit code. Homebridge 2.5+
+  switches the same things off for its own matter.js; inside Homebridge they belong to Homebridge.
+  The controller is still closed on Homebridge's shutdown event. `MATTER_*` environment variables
+  still work for debugging.
+
 ## 2.3.9
 
 ### Fixed
