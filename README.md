@@ -34,11 +34,13 @@ switches a Matter On/Off relay or plug. The thermostat shows up in Apple Home li
 
 ## Install
 
-From the Homebridge UI search for `homebridge-vthermo`, or from a local package:
+From the Homebridge UI search for `homebridge-vthermo`, or from the command line:
 
 ```bash
-npm install -g ./homebridge-vthermo-2.0.0.tgz
+npm install -g homebridge-vthermo
 ```
+
+Needs Node.js 20.19+, 22.13+, 24 or 26.
 
 Running the plugin as a **child bridge** is recommended.
 
@@ -113,7 +115,7 @@ The settings page writes the config for you. Reference:
 | `thermostats[].hysteresis` | `0.5` | Total band in °C (0.1–5) |
 | `thermostats[].checkIntervalSeconds` | `30` | Control cycle interval (5–3600 s) |
 | `thermostats[].relayRetryEnabled` | `false` | Switch the relay on again after a cut-out |
-| `thermostats[].relayRetryDelayMinutes` | `5` | Wait time before the retry (1–180 min) |
+| `thermostats[].relayRetryDelayMinutes` | `5` | Wait time before the retry (5–180 min) |
 | `thermostats[].defaultTargetTemperature` | `21` | Initial target |
 | `thermostats[].minTargetTemperature` / `maxTargetTemperature` | `10` / `30` | Allowed target range (5–35 °C) |
 | `thermostats[].minOnMinutes` / `minOffMinutes` | `0` / `0` | Boiler protection: minimum relay on/off time (0–60 min) |

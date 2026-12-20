@@ -11,6 +11,8 @@
   switches the same things off for its own matter.js; inside Homebridge they belong to Homebridge.
   The controller is still closed on Homebridge's shutdown event. `MATTER_*` environment variables
   still work for debugging.
+- Declares the `supports-hap` transport keyword for the Homebridge UI.
+- Updated indirect dependencies with known vulnerabilities in the development lock file.
 
 ## 2.3.9
 
