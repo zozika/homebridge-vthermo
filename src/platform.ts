@@ -23,6 +23,8 @@ const SUBSCRIPTION_RETRY_MS = 5 * 60_000;
 const NETWORK_DIAGNOSTICS_DELAY_MS = 2 * 60_000;
 /** How often the live status for the settings page is written. */
 const STATUS_INTERVAL_MS = 10_000;
+/** Homebridge kills the process 5 s after asking it to stop; leave time to close the controller. */
+const SHUTDOWN_RELAY_TIMEOUT_MS = 3_000;
 
 export class VthermoPlatform implements DynamicPlatformPlugin {
   public readonly Service: typeof Service;
@@ -411,6 +413,11 @@ export class VthermoPlatform implements DynamicPlatformPlugin {
         // Already closed.
       }
     }
+    await Promise.all([...this.relays.values()].map((relay) => (
+      withTimeout(relay.turnOffForShutdown(), SHUTDOWN_RELAY_TIMEOUT_MS, `turning ${relay.label} off`)
+        .catch((error) => this.log.warn(`Could not turn ${relay.label} off while stopping, it may still be on: `
+          + `${error instanceof Error ? error.message : String(error)}`))
+    )));
     await this.controlServer?.stop();
     await this.controllerClient.close();
   }

@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.5.0
+
+### Added
+- **The relay is switched off when Homebridge stops.** Until now a relay that was on stayed on, so
+  the heating kept running with nobody watching the temperature. Restarting Homebridge or the child
+  bridge while heating therefore stops the boiler briefly. A power cut or a crash cannot be covered
+  this way; see "Safety" in the README.
+- "Buy me a coffee" link at the bottom of the settings page.
+
+### Changed
+- Node.js 20 is no longer supported (it is end-of-life). Needs Node.js 22.13+, 24 or 26.
+
 ## 2.4.0
 
 ### Changed

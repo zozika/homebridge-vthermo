@@ -3,6 +3,7 @@
 (function (root) {
   const translations = {
     en: {
+      "app.coffee": "Buy me a coffee",
       "app.matterInterface": "Matter network interface",
       "app.matterInterfaceHelp": "Optional, e.g. br0. Limits Matter discovery to this interface so Docker/LXC bridges are not used. Empty = all interfaces. Restart the child bridge to apply.",
       "paired.icd": "Sleepy device (ICD)",
@@ -149,6 +150,7 @@
     },
 
     hu: {
+      "app.coffee": "Hívj meg egy kávéra",
       "app.matterInterface": "Matter hálózati interfész",
       "app.matterInterfaceHelp": "Opcionális, pl. br0. A Matter felderítést erre az interfészre korlátozza, így a Docker/LXC bridge-eket nem használja. Üres = minden interfész. A child bridge újraindítása után lép életbe.",
       "paired.icd": "Alvó eszköz (ICD)",

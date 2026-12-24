@@ -49,6 +49,7 @@ export class RelayController {
   /** Action whose last attempt failed; repeats are logged quietly until it succeeds. */
   private failedAction?: boolean;
   private chain: Promise<unknown> = Promise.resolve();
+  private closing = false;
 
   constructor(
     readonly reference: MatterEndpointReference,
@@ -94,7 +95,31 @@ export class RelayController {
     return run;
   }
 
+  /**
+   * Homebridge is stopping: nobody will watch the temperature any more, so do not leave the heating
+   * on. Ignores the minimum on-time. Skipped only when the relay is known to be off; after a failed
+   * command its state is uncertain, so it is switched off too. Later updates are ignored.
+   */
+  turnOffForShutdown(): Promise<void> {
+    this.closing = true;
+    const run = this.chain.catch(() => undefined).then(async () => {
+      if (this.isOn === false && this.failedAction === undefined) {
+        return;
+      }
+      this.log.info(`Homebridge is stopping, turning ${this.label} off.`);
+      await this.switcher.setSwitchState(this.reference, false);
+      this.commandedOn = false;
+      this.observedOn = false;
+    });
+    this.chain = run;
+    return run;
+  }
+
   private async apply(thermostatId: string, demand: RelayDemand, observation?: RelayObservation): Promise<void> {
+    if (this.closing) {
+      return;
+    }
+
     this.demands.set(thermostatId, demand);
 
     if (observation && observation.at >= this.lastCommandAt + OBSERVATION_GRACE_MS) {

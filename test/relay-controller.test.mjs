@@ -168,3 +168,54 @@ test("a relay that switches off right after switching on is left off (boiler cut
   await relay.update("a", heat, read(false));
   assert.deepEqual(commands, [true, true]);
 });
+
+test("shutdown switches a running relay off and ignores later updates", async () => {
+  const { relay, commands } = makeRelay();
+  relay.register("a");
+  await relay.update("a", { ...heat, minOnMs: 600_000 });
+  await relay.turnOffForShutdown();
+  await relay.update("a", heat);
+  assert.deepEqual(commands, [true, false]);
+});
+
+test("shutdown leaves a relay alone that is already off", async () => {
+  const { relay, commands, advance, now } = makeRelay();
+  relay.register("a");
+  await relay.update("a", heat);
+  advance(30_000);
+  await relay.update("a", heat, { on: false, at: now() });
+  await relay.turnOffForShutdown();
+  assert.deepEqual(commands, [true]);
+});
+
+test("shutdown waits for a running command and then switches off", async () => {
+  const commands = [];
+  let finishOn;
+  const relay = new RelayController(reference, {
+    setSwitchState: (_reference, enabled) => {
+      commands.push(enabled);
+      return enabled ? new Promise((resolve) => { finishOn = resolve; }) : Promise.resolve();
+    },
+  }, { info() {}, warn() {}, debug() {} });
+  const on = relay.update("a", heat);
+  await new Promise((resolve) => setImmediate(resolve));
+  const off = relay.turnOffForShutdown();
+  finishOn();
+  await Promise.all([on, off]);
+  assert.deepEqual(commands, [true, false]);
+});
+
+test("shutdown switches off after a failed on command, whose result is unknown", async () => {
+  const commands = [];
+  const relay = new RelayController(reference, {
+    setSwitchState: async (_reference, enabled) => {
+      commands.push(enabled);
+      if (enabled) {
+        throw new Error("timeout");
+      }
+    },
+  }, { info() {}, warn() {}, debug() {} });
+  await assert.rejects(relay.update("a", heat));
+  await relay.turnOffForShutdown();
+  assert.deepEqual(commands, [true, false]);
+});

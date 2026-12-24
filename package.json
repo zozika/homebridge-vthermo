@@ -2,7 +2,7 @@
   "name": "homebridge-vthermo",
   "displayName": "Homebridge Vthermo",
   "type": "module",
-  "version": "2.4.0",
+  "version": "2.5.0",
   "description": "Virtual thermostat for Homebridge that reads Matter temperature/contact sensors and switches a Matter On/Off relay.",
   "author": "palmaiz",
   "license": "MIT",
@@ -36,7 +36,7 @@
     "matter"
   ],
   "engines": {
-    "node": "^20.19.0 || ^22.13.0 || ^24.0.0 || ^26.0.0",
+    "node": "^22.13.0 || ^24.0.0 || ^26.0.0",
     "homebridge": "^1.8.0 || ^2.0.0-beta.0"
   },
   "scripts": {

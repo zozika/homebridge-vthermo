@@ -23,6 +23,7 @@ switches a Matter On/Off relay or plug. The thermostat shows up in Apple Home li
 - Built-in Matter controller: pair Matter devices or bridges (e.g. Aqara Hub M2) from the settings page
 - Settings page in English or Hungarian
 - Fail-safe: if no temperature can be read, heating is switched off and the thermostat shows a fault in Apple Home
+- Switches the relay off when Homebridge stops
 - Boiler protection: minimum relay on-time and off-time
 - Frost protection: heats below a set temperature even when the thermostat is off or a window is open
 - Per-sensor calibration offset, optional humidity shown on the thermostat
@@ -41,7 +42,7 @@ From the Homebridge UI search for `homebridge-vthermo`, or from the command line
 npm install -g homebridge-vthermo
 ```
 
-Needs Node.js 20.19+, 22.13+, 24 or 26.
+Needs Node.js 22.13+, 24 or 26.
 
 Running the plugin as a **child bridge** is recommended.
 
@@ -56,6 +57,13 @@ Running the plugin as a **child bridge** is recommended.
 **Pairing while the plugin is running:** the settings page talks to the running plugin through a
 local-only (127.0.0.1), token-protected connection, so you can pair and remove devices without
 stopping anything. When the plugin is not running, the settings page uses the Matter controller itself.
+
+## Safety
+
+When Homebridge or the child bridge stops normally, Vthermo switches the relay off first, so a
+restart while heating interrupts the boiler briefly. **This cannot work after a power cut, a crash,
+or when the relay is unreachable:** the relay then keeps its last state until Vthermo runs again.
+If your relay has an auto-off timer, use it as a backup, and keep the boiler's own safety devices.
 
 ## Troubleshooting
 
@@ -145,6 +153,7 @@ MATTER_MDNS_NETWORKINTERFACE=en0 node test/e2e/virtual-device.mjs &
 MATTER_MDNS_NETWORKINTERFACE=en0 node test/e2e/run.mjs
 ```
 
+`test/e2e/run-shutdown.mjs` checks in a real Homebridge that the relay is switched off on stop.
 For the sleepy-device scenario start the device with `VTHERMO_TEST_ICD=1` and run `test/e2e/run-icd.mjs`.
 
 ---
@@ -167,6 +176,7 @@ On/Off relét vagy konnektort kapcsol. Az Apple Home-ban normál termosztátkén
 - Beépített Matter vezérlő: Matter eszközök vagy bridge-ek (pl. Aqara Hub M2) párosítása a beállítások oldalon
 - Magyar vagy angol beállítások oldal
 - Biztonság: ha egyik hőmérséklet sem olvasható, kikapcsolja a fűtést és hibát jelez az Apple Home-ban
+- A Homebridge leállásakor kikapcsolja a relét
 - Kazánvédelem: minimális bekapcsolt és kikapcsolt relé idő
 - Fagyvédelem: kikapcsolt termosztát vagy nyitott ablak mellett is fűt egy beállított hőmérséklet alatt
 - Érzékelőnkénti korrekció, opcionális páratartalom a termosztáton
@@ -187,6 +197,14 @@ On/Off relét vagy konnektort kapcsol. Az Apple Home-ban normál termosztátkén
 
 **Párosítás futó plugin mellett:** a beállítások oldal egy csak helyi (127.0.0.1), tokennel védett
 kapcsolaton át a futó pluginnal párosít, így semmit sem kell leállítani.
+
+### Biztonság
+
+Ha a Homebridge vagy a child bridge rendesen leáll, a Vthermo előbb kikapcsolja a relét, ezért egy
+fűtés közbeni újraindítás rövid időre leállítja a kazánt. **Áramszünet vagy összeomlás után, vagy ha
+a relé nem érhető el, ez nem működik:** a relé megtartja az utolsó állapotát, amíg a Vthermo újra el
+nem indul. Ha a reléd tud automatikus kikapcsolást, használd tartalékként, és a kazán saját
+biztonsági berendezései mindig maradjanak meg.
 
 ### Hibaelhárítás
 
