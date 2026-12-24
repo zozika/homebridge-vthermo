@@ -4,6 +4,7 @@ A virtual heating thermostat for [Homebridge](https://homebridge.io) (v1.8+ and 
 **Matter** devices: it reads Matter temperature sensors (and optional door/window sensors) and
 switches a Matter On/Off relay or plug. The thermostat shows up in Apple Home like a normal one.
 
+[![verified-by-homebridge](https://img.shields.io/badge/homebridge-verified-blueviolet?color=%23491F59&style=flat)](https://github.com/homebridge/homebridge/wiki/Verified-Plugins)
 [![npm](https://img.shields.io/npm/v/homebridge-vthermo)](https://www.npmjs.com/package/homebridge-vthermo)
 [![Build and test](https://github.com/zozika/homebridge-vthermo/actions/workflows/build.yml/badge.svg)](https://github.com/zozika/homebridge-vthermo/actions/workflows/build.yml)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-☕-yellow)](https://www.buymeacoffee.com/palmaiz)
